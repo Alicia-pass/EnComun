@@ -17,7 +17,7 @@ EnComún es una aplicación que permite a grupos de amigos y familias crear list
 - Lista: contiene el identificador, el nombre, la categoría y la fecha de creación.
 - Propuesta: contiene el identificador, el nombre, la descripción, el enlace y el estado.
 - Voto: relación entre el usuario y la propuesta.
-- Categorías: planes, películas, libros y series.
+- Categorías: planes, películas, libros, series y otros.
 - Estado de la propuesta: realizado, pendiente.
 
 ## Componentes principales

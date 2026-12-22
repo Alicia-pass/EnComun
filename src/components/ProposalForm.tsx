@@ -1,4 +1,4 @@
-
+// Formulario para añadir propuestas
 import { useState } from "react";
 import type { FormEvent } from "react";
 import type { ProposalStatus } from "../types";

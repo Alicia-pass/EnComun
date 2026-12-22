@@ -1,4 +1,4 @@
-
+// Seleccionar una categoría
 import type { Category } from '../types';
 
 interface CategorySelectorProps {
@@ -13,6 +13,7 @@ const categories: {value: Category; label: string}[] = [
     {value: "books", label: "Libros"},
     {value: "movie", label: "Películas"},
     {value: "series", label: "Series"},
+    {value: "other", label: "Otros"},
 ];
 
 

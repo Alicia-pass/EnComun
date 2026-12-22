@@ -1,5 +1,5 @@
 // Definir los tipos de datos
-export type Category = "plans" | "movie" | "books" | "series";
+export type Category = "plans" | "movie" | "books" | "series" | "other";
 
 export type ProposalStatus = "pending" | "completed";
 

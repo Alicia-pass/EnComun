@@ -1,4 +1,4 @@
-
+// Botón para votar las propuestas
 interface VoteButtonProps {
 
     votes: number;

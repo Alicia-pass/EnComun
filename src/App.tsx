@@ -1,122 +1,70 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+import { useEffect } from "react";
+import ProposalCard from "./components/ProposalCard";
+import { useProposals } from "./hooks/useProposals";
+import type { Proposal } from "./types";
+import { useAppContext } from "./hooks/useAppContext";
+
+const initialProposals: Proposal[] = [
+  {
+    id: "1",
+    listId: "1",
+    title: "Ir al cine",
+    description: "Ver una película el viernes",
+    url: "",
+    status: "pending",
+    voteCount: 0,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "2",
+    listId: "1",
+    title: "Jugar a los bolos",
+    description: "Quedar el sábado",
+    url: "",
+    status: "pending",
+    voteCount: 2,
+    createdAt: new Date().toISOString(),
+  },
+];
+
+export default function App() {
+  const {
+    proposals,
+    sortedProposals,
+    votedIds,
+    handleVote,
+  } = useProposals(initialProposals);
+
+  useEffect(() => {
+    document.title = `EnComún · ${proposals.length} propuestas`;
+  }, [proposals.length]);
+
+  const { participantName, setParticipantName } = useAppContext();
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+    <main className="min-h-screen bg-gray-50 p-8">
+      <h1 className="mb-6 text-3xl font-bold text-indigo-600">EnComún</h1>
+      
+      <label className="mb-4 block">Tu nombre
+        <input
+          value={participantName}
+          onChange={(event) => setParticipantName(event.target.value)}
+          className="ml-3 rounded-lg border px-3 py-2"
+        />
+      </label>
+      <p className="mb-4">Hola, {participantName}</p>
+
+      <section className="space-y-4">
+        {sortedProposals.map((proposal) => (
+          <ProposalCard
+            key={proposal.id}
+            proposal={proposal}
+            hasVoted={votedIds.includes(proposal.id)}
+            onVote={handleVote}
+          />
+        ))}
       </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    </main>
+  );
 }
-
-export default App

@@ -1,4 +1,4 @@
-
+// Muestra la lista 
 import type { List } from '../types';
 
 interface ListCardProps {

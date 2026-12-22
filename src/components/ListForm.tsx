@@ -1,4 +1,4 @@
-
+// Formulario para crear listas
 import { useState } from "react";
 import type { FormEvent } from "react";
 import type { Category } from "../types";

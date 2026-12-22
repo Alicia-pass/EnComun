@@ -1,4 +1,4 @@
-
+// Muestra el estado de una propuesta
 import type { ProposalStatus } from "../types";
 
 interface StatusBadgeProps {

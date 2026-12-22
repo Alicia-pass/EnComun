@@ -1,6 +1,7 @@
-
+// Muestra todas las propuestas y puedes votar
 import type { Proposal } from "../types";
 import VoteButton from "./VoteButton";
+import StatusBadge from "./StatusBadge";
 
 interface ProposalCardProps {
 
@@ -21,9 +22,7 @@ export default function ProposalCard({proposal, hasVoted, onVote} : ProposalCard
             <p className='mt-2 text-gray-600'>
                 {proposal.description}
             </p>
-            <span className="mt-3 inline-block rounded-full bg-indigo-100 px-3 py-1 text-sm text-indigo-700">
-                {proposal.status === "pending" ? "Pendiente" : "Realizado" }
-            </span>
+            <StatusBadge status={proposal.status} />
 
             {proposal.url && (
                 <a 
