@@ -51,66 +51,93 @@ export default function ProposalForm({ onSubmit }: ProposalFormProps) {
 
     }
 
+    const fieldClass ="w-full rounded-2xl border border-border bg-surface px-4 py-3 text-primary"+
+                    "placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
+
     return (
-        <form
-            onSubmit={handleSubmit}
-            className="space-y-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+        <form onSubmit={handleSubmit}
+            className="mx-auto w-full max-w-xl space-y-6 text-primary"
         >
-        <h2 className="text-xl font-semibold text-gray-900"> Añadir propuesta </h2>
+            {/*Cabecera*/}
+            <header className="rounded-3xl bg-lavender p-6">
+                <div aria-hidden="true"
+                    className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-2xl"
+                >+</div>
 
-        <label className="block">
-            <span className="mb-2 block font-medium">Título</span>
-            <input
-                value={title}
-                onChange={(event) => setTitle(event.target.value)}
-                placeholder="Ej. Interstellar"
-                className="w-full rounded-lg border px-4 py-2"
-            />
-        </label>
+                <h1 className="font-serif text-4xl font-bold">Nueva propuesta</h1>
 
-        <label className="block">
-            <span className="mb-2 block font-medium">Descripción</span>
-            <textarea
-                value={description}
-                onChange={(event) => setDescription(event.target.value)}
-                placeholder="Describe tu propuesta"
-                className="w-full rounded-lg border px-4 py-2"
-                rows={3}
-            />
-        </label>
+                <p className="mt-2 text-sm text-muted sm:text-base">Añade un plan para que el grupo pueda votarlo.</p>
+            </header>
 
-        <label className="block">
-            <span className="mb-2 block font-medium">Enlace</span>
-            <input
-                type="url"
-                value={url}
-                onChange={(event) => setUrl(event.target.value)}
-                placeholder="https://..."
-                className="w-full rounded-lg border px-4 py-2"
-            />
-        </label>
+            {/*Título*/}
+            <label className="block">
+                <span className="mb-2 block font-semibold">Título</span>
 
-        <label className="block">
-            <span className="mb-2 block font-medium">Estado</span>
-            <select
-                value={status}
-                onChange={(event) =>
-                setStatus(event.target.value as ProposalStatus)
-                }
-                className="w-full rounded-lg border bg-white px-4 py-2"
+                <input
+                    type="text"
+                    value={title}
+                    onChange={(event) => {setTitle(event.target.value);setError("");}}
+                    placeholder="Ej. Ruta en bici"
+                    aria-invalid={Boolean(error)}
+                    className={fieldClass}
+                />
+            </label>
+
+            {/*Descripicón*/}
+            <label className="block">
+                <span className="mb-2 block font-semibold">Descripción</span>
+
+                <textarea
+                    value={description}
+                    onChange={(event) => setDescription(event.target.value)}
+                    placeholder="Describe tu propuesta"
+                    rows={4}
+                    className={`${fieldClass} resize-y`}
+                />
+            </label>
+
+            {/*Enlace*/}
+            <label className="block">
+                <span className="mb-2 block font-semibold">Enlace    
+                    <span className="ml-2 text-sm font-normal text-muted">Opcional</span>
+                </span>
+
+                <input
+                    type="url"
+                    value={url}
+                    onChange={(event) => setUrl(event.target.value)}
+                    placeholder="https://"
+                    className={fieldClass}
+                />
+            </label>
+
+            {/*Estado*/}
+            <label className="block">
+                <span className="mb-2 block font-semibold">Estado</span>
+
+                <select
+                    value={status}
+                    onChange={(event) => setStatus(event.target.value as ProposalStatus)}
+                    className={fieldClass}
+                >
+                    <option value="pending">Pendiente</option>
+                    <option value="completed">Completado</option>
+                </select>
+            </label>
+
+            {/*Error*/}
+            {error && (<p role="alert" className="text-sm font-medium text-red-700">{error}</p>)}
+
+            {/*Botón*/}
+            <button type="submit"
+                className="flex w-full items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-4 
+                font-semibold text-surface transition-colors hover:bg-primary/90 
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-                <option value="pending">Pendiente</option>
-                <option value="completed">Realizado</option>
-            </select>
-        </label>                                                                  
-
-        {error && ( <p role="alert" className="text-sm text-red-600"> {error} </p> )}
-
-        <button
-            type="submit"
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700"
-        > Añadir propuesta </button>
-    </form>
-  );
+                <span aria-hidden="true" className="text-peach">✓</span>
+            Guardar propuesta
+            </button>
+        </form>
+    );
 }
 

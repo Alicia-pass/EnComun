@@ -27,26 +27,31 @@ export default function RandomPicker({proposals,}: RandomPickerProps) {
     }
 
     return (
-        <section className="rounded-xl border bg-white p-6 shadow-sm">
-            <h2 className="text-xl font-semibold text-gray-900">Elegir al azar</h2>
-
-            <p className="mt-2 text-gray-600">La aplicación elegirá una propuesta por vosotros.</p>
-
+        <section className="space-y-3">
+            {/*Botón*/}
             <button
                 type="button"
                 onClick={handlePick}
                 disabled={pending.length === 0}
-                className="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
-            >Elegir al azar</button>
+                className="flex items-center justify-center gap-2 rounded-2xl bg-lavender px-5 py-3 font-semibold
+                text-primary transition-colors hover:bg-lavender/80 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+                <span aria-hidden="true" className="text-xl">🎲</span>
+            
+            Elegir al azar
+            </button>
 
-            {pending.length === 0 && (
-                <p className="mt-3 text-gray-500"> No hay propuestas pendientes.</p>
-            )}
+            {/*Botón desactivado si no hay propuestas*/}
+            {pending.length === 0 && (<p className="text-sm text-muted">No hay propuestas pendientes.</p>)}
 
+            {/*Muestra la propuesta seleccionada*/}
             {selected && (
-                <div role="status" className="mt-4 rounded-lg bg-indigo-50 p-4">
-                    <p className="text-sm text-indigo-700">Propuesta seleccionada</p>
-                    <h3 className="text-lg font-semibold text-indigo-900">{selected.title}</h3>
+                <div role="status"
+                    className="rounded-2xl border border-border bg-soft-green p-4 text-primary"
+                >
+                    <p className="text-sm text-muted">Propuesta seleccionada</p>
+
+                    <h3 className="mt-1 text-xl font-semibold">{selected.title}</h3>
                 </div>
             )}
         </section>

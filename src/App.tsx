@@ -1,9 +1,12 @@
 
-import { useEffect } from "react";
-import ProposalCard from "./components/ProposalCard";
+import { useEffect, useState } from "react";
+import HomePage from "./pages/HomePage";
 import { useProposals } from "./hooks/useProposals";
-import type { Proposal } from "./types";
-import { useAppContext } from "./hooks/useAppContext";
+import type { List, Category, Proposal } from "./types";
+import Navbar from "./components/Navbar";
+import { Routes, Route } from "react-router-dom";
+import ListDetailRoute from "./pages/ListDetailRoute";
+import NotFoundPage from "./pages/NotFoundPage";
 
 const initialProposals: Proposal[] = [
   {
@@ -31,40 +34,69 @@ const initialProposals: Proposal[] = [
 export default function App() {
   const {
     proposals,
-    sortedProposals,
+    setProposals,
     votedIds,
     handleVote,
   } = useProposals(initialProposals);
+
+  const [lists, setLists] = useState<List[]>([]);
+
+  // Crear lista y estado
+  function handleCreateList(data: { name: string; category: Category; }) {
+    
+    const newList: List = {
+      
+      id: crypto.randomUUID(),
+      ...data,
+      createdAt: new Date().toISOString(),
+    };
+
+  setLists((current) => [...current, newList]);
+  }
+
+  function handleCreateProposal( listId: string, data: Pick<Proposal, "title" | "description" | "url" | "status">) {
+  
+    const newProposal: Proposal = {
+      
+      id: crypto.randomUUID(),
+      listId,
+      ...data,
+      voteCount: 0,
+      createdAt: new Date().toISOString(),
+    };
+
+  setProposals((current) => [...current, newProposal]);
+}
 
   useEffect(() => {
     document.title = `EnComún · ${proposals.length} propuestas`;
   }, [proposals.length]);
 
-  const { participantName, setParticipantName } = useAppContext();
 
   return (
-    <main className="min-h-screen bg-gray-50 p-8">
-      <h1 className="mb-6 text-3xl font-bold text-indigo-600">EnComún</h1>
-      
-      <label className="mb-4 block">Tu nombre
-        <input
-          value={participantName}
-          onChange={(event) => setParticipantName(event.target.value)}
-          className="ml-3 rounded-lg border px-3 py-2"
-        />
-      </label>
-      <p className="mb-4">Hola, {participantName}</p>
+    <>
+    <Navbar />
+      <Routes>
+        <Route path="/" element={<HomePage lists={lists} onCreateList={handleCreateList}/>} />
 
-      <section className="space-y-4">
-        {sortedProposals.map((proposal) => (
-          <ProposalCard
-            key={proposal.id}
-            proposal={proposal}
-            hasVoted={votedIds.includes(proposal.id)}
-            onVote={handleVote}
-          />
-        ))}
-      </section>
-    </main>
+        <Route path="/lists" element={<HomePage lists={lists} onCreateList={handleCreateList}/>}/>
+
+        <Route path="/lists/new" element={<HomePage lists={lists} onCreateList={handleCreateList} />}/>
+
+        <Route path="/lists/:id" 
+          element={
+            <ListDetailRoute
+              lists={lists}
+              proposals={proposals}
+              votedIds={votedIds}
+              onVote={handleVote}
+              onCreateProposal={handleCreateProposal}
+            />
+          }
+       />
+
+        <Route path="*" element={<NotFoundPage />}/>
+      </Routes>
+    </>
   );
 }

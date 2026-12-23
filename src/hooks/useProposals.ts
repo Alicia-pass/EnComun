@@ -24,7 +24,15 @@ export function useProposals(initialProposals: Proposal[]) {
                 ? current.filter((votedId) => votedId !== id)
                 : [...current, id]
         );
-    }, [votedIds]);
+        
+        // Si la propuesta está completada desactiva el voto
+        const proposal = proposals.find((item) => item.id === id);
+
+        if (!proposal || proposal.status === "completed") {
+            return;
+        }
+
+    }, [proposals, votedIds]);
 
     // Devuelve las propuestas ordenadas por votos
     const sortedProposals = useMemo(() => {

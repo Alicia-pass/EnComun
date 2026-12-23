@@ -34,33 +34,75 @@ export default function ListForm({ onSubmit }: ListFormProps) {
     return (
         <form
             onSubmit={handleSubmit}
-            className="space-y-4 rounded-xl border bg-white p-6 shadow-sm"
+            className="mx-auto w-full max-w-xl space-y-6 text-primary"
         >
-        <h2 className="text-xl font-semibold">Crear lista</h2>
+        
+            {/* Cabecera */}
+            <header className="rounded-3xl bg-peach p-6">
+                <div aria-hidden="true"
+                    className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-surface"
+                >
+                    <svg 
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                    >
+                        <rect x="5" y="3" width="14" height="18" rx="3" />
+                        <path d="M9 8h6M9 12h6M9 16h4" />
+                    </svg>
+                </div>
 
-        <label className="block">
+                <h1 className="font-serif text-4xl font-bold">Nueva lista</h1>
 
-            <span className="mb-2 block font-medium">Nombre</span>
+                <p className="mt-2 text-sm text-muted sm:text-base">Reúne en un mismo sitio los planes de tu grupo.</p>
+            </header>
 
-            <input
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                placeholder="Ej. Películas del viernes"
-                className="w-full rounded-lg border px-4 py-2"
-            />
-        </label>
+            {/* Nombre */}
+            <label className="block">
+                <span className="mb-2 block font-semibold">Nombre de la lista</span>
 
-        <CategorySelector
-            value={category}
-            onChange={setCategory}
-        />
+                <input
+                    type="text"
+                    value={name}
+                    onChange={(event) => {setName(event.target.value);setError("");}}
+                    placeholder="Ej. Planes del finde"
+                    aria-invalid={Boolean(error)}
+                    className="w-full rounded-2xl border border-border bg-surface px-4 py-3 text-primary 
+                    placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
+            </label>
 
-        {error && ( <p role="alert" className="text-sm text-red-600"> {error} </p> )}
+            {/* Categoría */}
+            <CategorySelector value={category} onChange={setCategory} />
 
-        <button
-            type="submit"
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700"
-        > Crear lista </button>
-    </form>
-  );
+            {/* Información */}
+            <div className="flex items-start gap-3 rounded-2xl bg-soft-green p-4">
+                <span aria-hidden="true" className="text-2xl">✳</span>
+
+                <div>
+                    <p className="font-semibold">Los planes se hacen en grupo</p>
+
+                    <p className="mt-1 text-sm text-muted">Una vez creada, podrás compartir la lista con un enlace.</p>
+                </div>
+            </div>
+
+            {/* Error */}
+            {error && (<p role="alert" className="text-sm font-medium text-red-700">{error}</p>)}
+
+            {/* Botón */}
+            <button type="submit"
+                className="flex w-full items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-4 
+                font-semibold text-surface transition-colors hover:bg-primary/90 
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+                <span aria-hidden="true" className="text-peach">✓</span>
+
+            Crear lista
+            </button>
+        </form>
+    );
 }

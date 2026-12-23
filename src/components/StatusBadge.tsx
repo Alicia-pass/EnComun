@@ -9,12 +9,17 @@ interface StatusBadgeProps {
 
 export default function StatusBadge ({ status } : StatusBadgeProps){
 
+    const isPending = status === "pending";
+
     return(
-        <span className= {`inline-block rounded-full px-3 py-1 text-sm font-medium ${
-            status === "pending"
-            ? "bg-yellow-100 text-yellow-800"
-            : "bg-green-100 text-green-800"
-        }`}
-        > {status === "pending" ? "Pendiente" : "Realizado"} </span>
+        <span className= {`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
+            isPending
+            ? "bg-peach text-primary"
+            : "bg-soft-green text-green-900"
+            }`}
+        > {!isPending && <span aria-hidden="true">✓</span>}
+        
+        {isPending ? "Pendiente" : "Completado"}
+        </span>
     );
 }

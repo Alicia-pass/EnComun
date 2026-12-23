@@ -7,28 +7,40 @@ export default function Navbar() {
     const { participantName } = useAppContext();
 
     const linkClass = ({ isActive }: { isActive: boolean }) =>
-        `rounded-lg px-4 py-2 font-medium transition ${
+        `rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
       
             isActive
-            ? "bg-indigo-100 text-indigo-700"
-            : "text-gray-600 hover:bg-gray-100"
+            ? "bg-primary text-surface"
+            : "text-primary hover:bg-peach"
         }`;
 
     return (
-        <nav className="border-b border-gray-200 bg-white px-6 py-4">
-            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-                <NavLink to="/" className="text-2xl font-bold text-indigo-600"> EnComún</NavLink>
+        <header className="bg-background px-6 py-5 text-primary">
+            <nav    aria-label="Navegación principal"
+                    className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
+        
+                <NavLink   to="/"  end  className="flex items-center gap-3">
+                    <span   aria-hidden="true"
+                        className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-2xl text-peach"
+                    > ✓ </span>
 
-                <div className="flex flex-wrap gap-2">
+                    <span className="font-serif text-3xl font-bold tracking-tight">EnComún</span>
+                </NavLink>
+
+                <div className="flex flex-wrap items-center gap-2">
                     <NavLink to="/" end className={linkClass}>Inicio</NavLink>
 
                     <NavLink to="/lists" className={linkClass}>Mis listas</NavLink>
 
                     <NavLink to="/lists/new" className={linkClass}>Crear lista</NavLink>
                     
-                    <span className="text-sm font-medium text-indigo-700">{participantName}</span>
                 </div>
-            </div>
-        </nav>
+                
+                <span className="rounded-full bg-surface px-4 py-2 text-sm font-medium text-muted">
+                    {participantName}
+                </span>
+        
+            </nav>
+        </header>
     );
 }
