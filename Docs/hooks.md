@@ -8,42 +8,43 @@ En este caso, los vamos a utilizar para gestionar las propuestas, los votos, los
 
 Gestiona datos que pueden cambiar durante la interacción del usuario.
 
-- Utilización: almacenar propuestas temporalmente, controlar los campos de los formularios y gestionar la apertura de las ventanas.
-- Componentes: se utiliza en ListForm.tsx, ProposalForm.tsx, RandomPicker.tsx y userProposals.tsx
+- Cómo se usa: almacena propuestas temporalmente, controla los campos de los formularios y gestiona la apertura de las ventanas.
+- Dónde se usa: se utiliza en App.tsx, ListForm.tsx, ProposalForm.tsx, RandomPicker.tsx y AppProvider.tsx
 
 ## useEffect
 
 Ejecuta efectos secundarios cuando React actualiza la interfaz.
 
-- Utilización: modifica el título de la ventana del navegador y controla la apertura de la ventana emergente.
+- Cómo se usa: modifica el título de la ventana del navegador y controla la apertura de la ventana emergente.
 - Dependencias: 
     - Sin array: se ejecuta después de cada renderizado.
-    - Con array, []: se ejecuta al montar el componente, con una comprobación Strict Mode.
+    - Con array, [ ]: se ejecuta al montar el componente, con una comprobación Strict Mode.
     - Con array con valor, [valor]: se ejecuta al montar el componente y cuando cambie el valor.
-- Componentes: se utiliza en App.tsx y en Modal.tsx
+- Dónde se usa: se utiliza en App.tsx y en Modal.tsx
+- Uso en el componente Notification.tsx : inicia un temporizador de tres segundos para cerrar atumáticamente la ventana de notificación y utiliza clearTimeout para cancelar el temporizador anterior.
 
 ## useMemo
 
 Guarda el resultado de un cálculo entre renderizados y sus dependencias permanecen iguales.
 
-- Utilización: ordenar las propuestas según su número de votos.
+- Cómo se usa: ordenar las propuestas según su número de votos.
 - Funcionamiento: crea una copia del array de propuestas, ordena de mayor a menor el número de votos y reutiliza el resultado mientras proposals no cambie.
-- Ubicación: src/hooks/useProposals.ts
+- Dónde se usa: se utiliza en useProposals.ts y ListDetaliPage.tsx
 
 ## useCallback
 
 Mantiene estable la referencia de una función mientras sus dependencias no cambien.
 
-- Utilización: define la función de votación.
+- cómo se usa: define la función de votación, llamada handleVote.
 - Funcionamiento: comprueba si el usuario ha votado, actualiza el contador de la propuesta, añade o elimina el identificador de la propuesta votada y actualiza la referencia de la función cuando cambia votedIds.
-- Ubicación: src/hooks/useProposals.ts
+- Dónde se usa: se utiliza en useProposals.ts 
 
 ## useRef
 
 Mantiene una referencia a un elemento del DOM o a un valor entre renderizados.
 
-- Utilización: en el componente Modal.ts para acceder al elemento dialog de HTML.
-- Ubicación: src/hooks/useProposals.ts
+- Cómo se usa: en el componente Modal.ts para acceder al elemento dialog de HTML.
+- Dónde se usa: se utiliza en useProposals.ts
 
 ## useProposals
 
@@ -51,6 +52,7 @@ Centraliza la gestión de propuestas y votos en un hook personalizado.
 
 - Componentes: integra el componente ProposalCard.tsx
 - Beneficios: reduce la cantidad de lógica en App.tsx, facilita la gestión de propuestas y permite reutilizar la lógica en los componentes.
+- Ubicación: src/hooks/useProposals.ts
 
 ### Datos que recibe
 
@@ -68,4 +70,12 @@ Centraliza la gestión de propuestas y votos en un hook personalizado.
 | sortedProposals | Ordena las propuestas por votos |
 | votedIds | Identificador de propuestas votadas |
 | handleVote | Función para votar o retirar el voto |
+
+
+## useAppContext
+
+Facilita el acceso al contexto global de la aplicación.
+
+- El hook también utiliza useContext para obtener los datos.
+- Ubicación: src/hooks/useAppContext.ts
 

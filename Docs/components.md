@@ -97,6 +97,15 @@ Selecciona una propuesta al azar.
 - Funcionamiento: recibe las propuestas, filtra las que tienen estado pending, se genera un índice aleatorio con Math.random() y Math.floor(), el identificador se guarda con useState y se muestra el título.
 - Props: se utiliza el prop proposals de tipo Proposals[] para recoger todas las propuestas posibles para seleccionar.
 
+## Notification
+
+Muestra una notificación visual cuando el usuario completa correctamente una acción.
+
+- Ubicación: src/components/Notification.tsx
+- Funcionamiento: el componente se muestra cuando existe una notificación activa, useEffect controla el cierre automático despúes de tres segundos, también el usuario lo puede cerrar con un botón.
+- Props: se utiliza el prop message de tipo string para el texto que se muestra en la notificación y se utiliza el prop onClose de tipo () => void para poder cerrar la notificación.
+  
+
 ## Componentes reutilizables
 
 Todos los componentes que hemos creado están pensados para ser reutilizables, ya que reciben los datos mediante props y comunican sus acciones con funciones.
